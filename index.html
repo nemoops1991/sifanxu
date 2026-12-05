@@ -8,22 +8,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    /* ── Variables ─────────────────────────────────────────────────── */
+    /* ── Variables (Warm Cream palette) ────────────────────────────── */
     :root {
-      --navy:       #0d1f3c;
-      --navy-mid:   #162952;
-      --navy-light: #1e3a6b;
-      --gold:       #c8a84b;
-      --gold-lt:    #e2c36e;
-      --white:      #ffffff;
-      --gray-50:    #f7f8fb;
-      --gray-100:   #eef0f5;
-      --gray-200:   #dde1ea;
-      --gray-400:   #9aa3b5;
-      --gray-600:   #58637a;
-      --gray-800:   #2b3244;
-      --text:       #1a2233;
-      --ease:       all 0.3s ease;
+      --bg:        #FAF6F0;   /* Warm Cream   – page background   */
+      --surface:   #F1EBE1;   /* Soft Oat     – surfaces / bands  */
+      --ink:       #1E1D1B;   /* Deep Charcoal – primary text     */
+      --muted:     #5C5852;   /* Warm Slate   – secondary text    */
+      --accent:    #9A6B2F;   /* Burnished Brass – links & CTAs   */
+      --accent-dk: #7E5624;
+      --rule:      rgba(30, 29, 27, 0.14);   /* hairline separators */
+      --rule-strong: rgba(30, 29, 27, 0.28);
+      --accent-tint: rgba(154, 107, 47, 0.10);
+
+      /* legacy names kept so inline styles in the markup still resolve */
+      --navy: var(--ink); --navy-mid: var(--ink); --navy-light: var(--ink);
+      --gold: var(--accent); --gold-lt: var(--accent-dk);
+      --white: var(--ink);
+      --gray-400: var(--muted); --gray-500: var(--muted); --gray-600: var(--muted);
+
+      --ease:      all 0.3s ease;
     }
 
     /* ── Reset ─────────────────────────────────────────────────────── */
@@ -31,34 +34,36 @@
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--white);
+      color: var(--ink);
+      background: var(--bg);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--accent); }
+    ::selection { background: rgba(154,107,47,0.22); }
 
     /* ── Navigation ────────────────────────────────────────────────── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      background: rgba(13, 31, 60, 0.96);
+      background: rgba(250, 246, 240, 0.94);
       backdrop-filter: blur(12px);
       height: 62px;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 2.5rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid var(--rule);
       transition: box-shadow 0.3s;
     }
     .nav-brand {
       font-family: 'Playfair Display', serif;
-      color: var(--white);
+      color: var(--ink);
       font-size: 1.05rem; font-weight: 700;
       letter-spacing: 0.02em;
       text-decoration: none;
     }
-    .nav-brand span { color: var(--gold); }
+    .nav-brand span { color: var(--accent); }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a {
-      color: rgba(255,255,255,0.72);
+      color: var(--muted);
       text-decoration: none;
       font-size: 0.78rem; font-weight: 500;
       letter-spacing: 0.1em; text-transform: uppercase;
@@ -66,29 +71,15 @@
       border-bottom: 1px solid transparent;
       transition: var(--ease);
     }
-    .nav-links a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .nav-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
     /* ── Hero ──────────────────────────────────────────────────────── */
     .hero {
-      background: linear-gradient(140deg, var(--navy) 0%, var(--navy-mid) 55%, var(--navy-light) 100%);
+      background: var(--bg);
       min-height: 100vh;
       display: flex; align-items: center;
       padding: 110px 2.5rem 70px;
       position: relative; overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; top: -30%; right: -15%;
-      width: 900px; height: 900px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(200,168,75,0.07) 0%, transparent 68%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: '';
-      position: absolute; bottom: -25%; left: -10%;
-      width: 700px; height: 700px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(200,168,75,0.04) 0%, transparent 68%);
-      pointer-events: none;
     }
     .hero-inner {
       max-width: 1120px; margin: 0 auto; width: 100%;
@@ -97,93 +88,84 @@
     }
     .hero-tag {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(200,168,75,0.12);
-      border: 1px solid rgba(200,168,75,0.35);
-      color: var(--gold);
-      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
-      padding: 5px 14px; border-radius: 100px;
+      color: var(--accent);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0 0 6px;
+      border-bottom: 1px solid var(--accent);
       margin-bottom: 1.4rem;
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.8rem, 5.5vw, 4.8rem);
-      color: var(--white); line-height: 1.08; font-weight: 700;
+      color: var(--ink); line-height: 1.08; font-weight: 700;
       margin-bottom: 0.4rem;
     }
     .hero-subtitle {
-      font-size: 1.1rem; color: var(--gold); font-weight: 500;
+      font-size: 1.1rem; color: var(--accent); font-weight: 500;
       margin-bottom: 0.25rem;
     }
-    .hero-inst {
-      font-size: 0.92rem; color: rgba(255,255,255,0.65);
-    }
+    .hero-inst { font-size: 0.92rem; color: var(--muted); }
     .hero-divider {
-      width: 56px; height: 3px;
-      background: var(--gold);
-      border-radius: 2px; margin: 1.6rem 0;
+      width: 100%; max-width: 560px; height: 1px;
+      background: var(--rule-strong);
+      margin: 1.6rem 0;
     }
     .hero-bio {
-      color: rgba(255,255,255,0.68);
+      color: var(--muted);
       font-size: 0.95rem; line-height: 1.85;
       max-width: 560px; margin-bottom: 2rem;
     }
     .hero-meta { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2.2rem; }
     .hero-meta-item {
       display: flex; align-items: center; gap: 9px;
-      font-size: 0.85rem; color: rgba(255,255,255,0.6);
+      font-size: 0.85rem; color: var(--muted);
     }
-    .hero-meta-item svg { color: var(--gold); flex-shrink: 0; }
+    .hero-meta-item svg { color: var(--accent); flex-shrink: 0; }
     .hero-meta-item a { color: inherit; text-decoration: none; transition: var(--ease); }
-    .hero-meta-item a:hover { color: var(--gold); }
+    .hero-meta-item a:hover { color: var(--accent); }
     .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
     .btn-gold {
-      background: var(--gold); color: var(--navy);
-      padding: 11px 26px; border-radius: 6px;
-      font-size: 0.84rem; font-weight: 700; letter-spacing: 0.05em;
+      background: var(--accent); color: var(--bg);
+      padding: 11px 26px; border-radius: 4px;
+      font-size: 0.84rem; font-weight: 600; letter-spacing: 0.05em;
       text-decoration: none; transition: var(--ease);
     }
-    .btn-gold:hover {
-      background: var(--gold-lt);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(200,168,75,0.35);
-    }
+    .btn-gold:hover { background: var(--accent-dk); transform: translateY(-1px); }
     .btn-ghost {
-      background: transparent; color: rgba(255,255,255,0.8);
-      padding: 11px 26px; border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.25);
-      font-size: 0.84rem; font-weight: 500; letter-spacing: 0.03em;
+      background: transparent; color: var(--accent);
+      padding: 11px 4px;
+      font-size: 0.84rem; font-weight: 600; letter-spacing: 0.03em;
       text-decoration: none; transition: var(--ease);
     }
-    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+    .btn-ghost:hover { color: var(--accent-dk); }
 
-    /* Hero badge panel */
+    /* Hero stat panel – stacked, separated by hairlines */
     .hero-panel {
-      display: flex; flex-direction: column; gap: 1rem;
-      flex-shrink: 0;
+      display: flex; flex-direction: column;
+      flex-shrink: 0; min-width: 180px;
+      border-top: 1px solid var(--rule-strong);
     }
     .hero-badge {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px; padding: 1.2rem 1.4rem;
-      text-align: center; min-width: 150px;
+      padding: 1.1rem 0.4rem;
+      text-align: left;
+      border-bottom: 1px solid var(--rule);
       transition: var(--ease);
     }
-    .hero-badge:hover {
-      background: rgba(200,168,75,0.1);
-      border-color: rgba(200,168,75,0.35);
-    }
+    .hero-badge:last-child { border-bottom: 1px solid var(--rule-strong); }
     .hero-badge-num {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1;
+      font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1;
     }
     .hero-badge-lbl {
       font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(255,255,255,0.5); margin-top: 0.3rem;
+      color: var(--muted); margin-top: 0.3rem;
     }
 
-    /* ── Gold bar ──────────────────────────────────────────────────── */
+    /* ── Stat band ─────────────────────────────────────────────────── */
     .gold-bar {
-      background: var(--gold); padding: 1.6rem 2.5rem;
+      background: var(--surface); padding: 1.8rem 2.5rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
     .gold-bar-inner {
       max-width: 1120px; margin: 0 auto;
@@ -192,221 +174,187 @@
     }
     .gstat-num {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem; font-weight: 700; color: var(--navy); line-height: 1;
+      font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1;
     }
     .gstat-lbl {
-      font-size: 0.7rem; font-weight: 700;
+      font-size: 0.7rem; font-weight: 600;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(13,31,60,0.6); margin-top: 0.25rem;
+      color: var(--muted); margin-top: 0.35rem;
     }
 
     /* ── Shared section styles ─────────────────────────────────────── */
     section { padding: 88px 2.5rem; }
     .section-inner { max-width: 1120px; margin: 0 auto; }
-    .sh { margin-bottom: 3rem; }
+    .sh { margin-bottom: 2.6rem; }
     .sh-label {
       font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--gold); font-weight: 700; margin-bottom: 0.4rem;
+      color: var(--accent); font-weight: 700; margin-bottom: 0.4rem;
     }
     .sh-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(1.8rem, 3vw, 2.4rem);
-      color: var(--navy); font-weight: 700;
+      color: var(--ink); font-weight: 700;
     }
-    .sh-line { width: 48px; height: 3px; background: var(--gold); border-radius: 2px; margin-top: 0.9rem; }
+    .sh-line { width: 48px; height: 2px; background: var(--accent); margin-top: 0.9rem; }
+
+    /* Shared "card → ruled row" treatment: no box, no border, hairline on top */
+    .interest-card, .edu-card, .pub-card, .award-card,
+    .teaching-card, .service-card, .exp-card {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      border-top: 1px solid var(--rule);
+      box-shadow: none;
+      transition: var(--ease);
+    }
 
     /* ── Research Interests ────────────────────────────────────────── */
-    .research-section { background: var(--gray-50); }
+    .research-section { background: var(--surface); }
     .interests-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.4rem;
+      column-gap: 1.8rem; row-gap: 2.2rem;
     }
-    .interest-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 12px; padding: 1.6rem;
-      position: relative; overflow: hidden;
-      transition: var(--ease);
-    }
-    .interest-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0;
-      width: 4px; height: 100%;
-      background: var(--gold);
-    }
-    .interest-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 40px rgba(0,0,0,0.08);
-      border-color: rgba(200,168,75,0.5);
-    }
+    .interest-card { border-top: none; border-left: 1px solid var(--rule); padding: 0.4rem 0 0.4rem 1.4rem; }
+    .interest-card:hover { border-left-color: var(--accent); }
     .ic-icon { font-size: 1.6rem; margin-bottom: 0.7rem; }
-    .ic-title { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
-    .ic-desc { font-size: 0.82rem; color: var(--gray-600); line-height: 1.65; }
+    .ic-title { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
+    .ic-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
 
-    /* Education cards */
-    .edu-grid { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    /* Education rows */
+    .edu-grid { display: flex; flex-direction: column; margin-top: 2rem; border-bottom: 1px solid var(--rule); }
     .edu-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 10px; padding: 1.3rem 1.5rem;
+      padding: 1.2rem 0;
       display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
-      transition: var(--ease);
     }
-    .edu-card:hover { border-color: rgba(200,168,75,0.4); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
     .edu-degree {
-      font-size: 0.72rem; font-weight: 700; color: var(--gold);
+      font-size: 0.72rem; font-weight: 700; color: var(--accent);
       letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.3rem;
     }
-    .edu-school { font-size: 0.97rem; font-weight: 600; color: var(--navy); }
-    .edu-field { font-size: 0.84rem; color: var(--gray-600); margin-top: 0.1rem; }
+    .edu-school { font-size: 0.97rem; font-weight: 600; color: var(--ink); }
+    .edu-field { font-size: 0.84rem; color: var(--muted); margin-top: 0.1rem; }
     .edu-year {
-      font-size: 1.1rem; font-weight: 700; color: var(--gray-400);
+      font-size: 1.1rem; font-weight: 700; color: var(--muted);
       flex-shrink: 0; font-family: 'Playfair Display', serif;
     }
 
     /* ── Publications ──────────────────────────────────────────────── */
     .tab-nav {
       display: flex; gap: 0;
-      border-bottom: 2px solid var(--gray-200);
-      margin-bottom: 2rem;
-      overflow-x: auto;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 1.2rem;
+      overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none;
     }
+    .tab-nav::-webkit-scrollbar { display: none; }
     .tab-btn {
       background: none; border: none; cursor: pointer;
       font-family: 'Inter', sans-serif;
       font-size: 0.82rem; font-weight: 600;
-      color: var(--gray-400);
+      color: var(--muted);
       padding: 0.7rem 1.4rem;
       border-bottom: 2px solid transparent;
-      margin-bottom: -2px;
+      margin-bottom: -1px;
       transition: var(--ease);
       white-space: nowrap;
       letter-spacing: 0.02em;
     }
-    .tab-btn:hover:not(.active) { color: var(--navy); }
-    .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+    .tab-btn:hover:not(.active) { color: var(--ink); }
+    .tab-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    .pub-list { display: flex; flex-direction: column; gap: 1rem; }
-    .pub-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 10px; padding: 1.4rem 1.6rem;
-      transition: var(--ease);
-    }
-    .pub-card:hover {
-      border-color: rgba(200,168,75,0.45);
-      box-shadow: 0 4px 22px rgba(0,0,0,0.06);
-    }
+    .pub-list { display: flex; flex-direction: column; }
+    .pub-card { padding: 1.3rem 0; }
+    .pub-list > .pub-card:first-child, .pub-list > .conf-item.first-visible { border-top: none; }
     .pub-year {
-      font-size: 0.72rem; font-weight: 700; color: var(--gold);
+      font-size: 0.72rem; font-weight: 700; color: var(--accent);
       letter-spacing: 0.12em; margin-bottom: 0.3rem;
     }
-    .pub-title { font-size: 0.95rem; font-weight: 600; color: var(--navy); line-height: 1.5; margin-bottom: 0.25rem; }
-    .pub-title a { color: inherit; text-decoration: none; }
-    .pub-title a:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--navy-mid); }
-    .pub-authors { font-size: 0.83rem; color: var(--gray-600); margin-bottom: 0.25rem; }
-    .pub-source { font-size: 0.82rem; color: var(--gray-600); font-style: italic; }
+    .pub-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); line-height: 1.5; margin-bottom: 0.25rem; }
+    .pub-title a { color: inherit; text-decoration: none; transition: var(--ease); }
+    .pub-title a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .pub-authors { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .pub-source { font-size: 0.82rem; color: var(--muted); font-style: italic; }
     .pub-source em { font-style: normal; }
-    .pub-source strong { font-style: normal; font-weight: 600; color: var(--navy-mid); }
+    .pub-source strong { font-style: normal; font-weight: 600; color: var(--ink); }
     .pub-badge {
       display: inline-flex; align-items: center; gap: 4px;
-      background: rgba(200,168,75,0.1);
-      border: 1px solid rgba(200,168,75,0.3);
-      color: #7a5c10;
+      background: var(--accent-tint);
+      color: var(--accent-dk);
       font-size: 0.7rem; font-weight: 700;
       padding: 2px 10px; border-radius: 100px;
       margin-top: 0.5rem;
     }
 
     /* ── Awards ────────────────────────────────────────────────────── */
-    .awards-section { background: var(--navy); }
-    .awards-section .sh-title { color: var(--white); }
+    .awards-section { background: var(--surface); }
     .awards-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.2rem;
+      column-gap: 2.2rem; row-gap: 0.2rem;
     }
-    .award-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 10px; padding: 1.4rem;
-      transition: var(--ease);
-    }
-    .award-card:hover {
-      background: rgba(200,168,75,0.09);
-      border-color: rgba(200,168,75,0.35);
-    }
+    .award-card { padding: 1.2rem 0 1.3rem; }
+    .award-card:hover { border-top-color: var(--accent); }
     .award-year {
-      font-size: 0.7rem; font-weight: 700; color: var(--gold);
+      font-size: 0.7rem; font-weight: 700; color: var(--accent);
       letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem;
     }
-    .award-name { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
-    .award-org { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+    .award-name { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; }
+    .award-org { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
 
     /* ── Teaching ──────────────────────────────────────────────────── */
     .teaching-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
-      gap: 1.5rem;
+      gap: 2.4rem;
     }
-    .teaching-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 12px; padding: 1.6rem;
-    }
+    .teaching-card { border-top: none; padding: 0; }
     .tc-title {
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--navy);
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 0.6rem; margin-bottom: 1rem;
+      text-transform: uppercase; color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 0.6rem; margin-bottom: 0.3rem;
     }
     .course-row {
       display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 0.75rem; padding: 0.65rem 0;
-      border-bottom: 1px solid var(--gray-100);
+      gap: 0.75rem; padding: 0.7rem 0;
+      border-bottom: 1px solid var(--rule);
     }
     .course-row:last-child { border-bottom: none; }
     .course-code {
-      font-size: 0.68rem; font-weight: 700; color: var(--gold);
+      font-size: 0.68rem; font-weight: 700; color: var(--accent);
       letter-spacing: 0.06em; margin-bottom: 0.15rem;
     }
-    .course-name { font-size: 0.86rem; color: var(--navy); font-weight: 500; line-height: 1.4; }
-    .course-dates { font-size: 0.72rem; color: var(--gray-400); flex-shrink: 0; text-align: right; }
+    .course-name { font-size: 0.86rem; color: var(--ink); font-weight: 500; line-height: 1.4; }
+    .course-dates { font-size: 0.72rem; color: var(--muted); flex-shrink: 0; text-align: right; }
 
     /* ── Service ───────────────────────────────────────────────────── */
-    .service-section { background: var(--gray-50); }
+    .service-section { background: var(--surface); }
     .service-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
-      gap: 1.4rem;
+      gap: 2.4rem;
     }
-    .service-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 12px; padding: 1.5rem;
-    }
+    .service-card { border-top: none; padding: 0; }
     .sc-title {
       font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--navy);
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 0.6rem; margin-bottom: 0.9rem;
+      text-transform: uppercase; color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 0.6rem; margin-bottom: 0.3rem;
     }
     .sc-item {
-      font-size: 0.82rem; color: var(--gray-600);
-      padding: 0.38rem 0;
-      border-bottom: 1px solid var(--gray-100);
+      font-size: 0.82rem; color: var(--muted);
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--rule);
       line-height: 1.5;
     }
     .sc-item:last-child { border-bottom: none; }
-    .sc-highlight { color: var(--navy); font-weight: 600; }
+    .sc-highlight { color: var(--ink); font-weight: 600; }
 
     /* ── Contact ───────────────────────────────────────────────────── */
     .contact-section {
-      background: linear-gradient(140deg, var(--navy) 0%, var(--navy-mid) 100%);
+      background: var(--bg);
       padding: 88px 2.5rem;
       text-align: center;
+      border-top: 1px solid var(--rule);
     }
-    .contact-section .sh-label { color: var(--gold); }
-    .contact-section .sh-title { color: var(--white); }
     .contact-section .sh-line { margin: 0.9rem auto 0; }
     .contact-grid {
       display: flex; justify-content: center; flex-wrap: wrap;
@@ -415,18 +363,19 @@
     .contact-item { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
     .ci-label {
       font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold); font-weight: 700;
+      color: var(--accent); font-weight: 700;
     }
-    .ci-value { font-size: 0.92rem; color: rgba(255,255,255,0.8); line-height: 1.6; }
-    .ci-value a { color: inherit; text-decoration: none; transition: var(--ease); }
-    .ci-value a:hover { color: var(--gold); }
+    .ci-value { font-size: 0.92rem; color: var(--ink); line-height: 1.6; }
+    .ci-value a { color: var(--accent); text-decoration: none; transition: var(--ease); }
+    .ci-value a:hover { color: var(--accent-dk); text-decoration: underline; text-underline-offset: 3px; }
 
     /* ── Footer ────────────────────────────────────────────────────── */
     footer {
-      background: #070e1c;
-      color: rgba(255,255,255,0.3);
+      background: var(--surface);
+      color: var(--muted);
       text-align: center; padding: 1.4rem;
       font-size: 0.78rem; letter-spacing: 0.02em;
+      border-top: 1px solid var(--rule);
     }
 
     /* ── Reveal animations ─────────────────────────────────────────── */
@@ -436,81 +385,39 @@
     }
     .reveal.vis { opacity: 1; transform: translateY(0); }
 
-    /* ── Responsive ────────────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-panel { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-    }
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .gold-bar-inner { grid-template-columns: repeat(2,1fr); }
-      section { padding: 64px 1.5rem; }
-      nav { padding: 0 1.5rem; }
-    }
-    @media (max-width: 480px) {
-      .gold-bar-inner { grid-template-columns: repeat(2,1fr); gap: 0.6rem; }
-    }
-
     /* ── Methodological Expertise ─────────────────────────────────── */
-    .expertise-section { background: var(--navy); }
+    .expertise-section { background: var(--bg); }
     .expertise-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.4rem;
+      column-gap: 2rem; row-gap: 2.6rem;
     }
-    .exp-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px; padding: 1.8rem;
-      transition: var(--ease);
-      position: relative; overflow: hidden;
-    }
-    .exp-card::before {
-      content: '';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--gold);
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.35s ease;
-    }
-    .exp-card:hover {
-      background: rgba(200,168,75,0.09);
-      border-color: rgba(200,168,75,0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 48px rgba(0,0,0,0.25);
-    }
-    .exp-card:hover::before { transform: scaleX(1); }
+    .exp-card { border-top: none; border-left: 1px solid var(--rule); padding: 0.4rem 0 0.4rem 1.6rem; }
+    .exp-card:hover { border-left-color: var(--accent); }
     .exp-icon {
       width: 44px; height: 44px;
-      background: rgba(200,168,75,0.15);
-      border-radius: 10px;
+      background: var(--surface);
+      border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       margin-bottom: 1.1rem;
     }
-    .exp-icon svg { color: var(--gold); }
+    .exp-icon svg { color: var(--accent); }
     .exp-category {
       font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--gold);
+      text-transform: uppercase; color: var(--accent);
       margin-bottom: 0.45rem;
     }
     .exp-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.08rem; font-weight: 700; color: var(--white);
+      font-size: 1.08rem; font-weight: 700; color: var(--ink);
       line-height: 1.3; margin-bottom: 0.7rem;
     }
-    .exp-desc {
-      font-size: 0.83rem; color: rgba(255,255,255,0.55);
-      line-height: 1.75;
-    }
-    .exp-tags {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      margin-top: 1.1rem;
-    }
+    .exp-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.75; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
     .exp-tag {
       font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em;
-      color: rgba(255,255,255,0.6);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      background: var(--surface);
       padding: 3px 10px; border-radius: 100px;
     }
 
@@ -519,21 +426,36 @@
     .conf-item.visible { display: block; }
     .conf-pagination {
       display: flex; align-items: center; justify-content: center;
-      gap: 0.6rem; margin-top: 2rem; flex-wrap: wrap;
+      gap: 0.6rem; margin-top: 2rem; padding-top: 1.6rem; flex-wrap: wrap;
+      border-top: 1px solid var(--rule);
     }
     .conf-pg-btn {
-      background: none; border: 1px solid var(--gray-300);
-      border-radius: 6px; padding: 0.4rem 0.85rem;
+      background: none; border: none; border-bottom: 1px solid transparent;
+      border-radius: 0; padding: 0.35rem 0.6rem;
       font-family: 'Inter', sans-serif; font-size: 0.8rem;
-      font-weight: 600; color: var(--navy-mid); cursor: pointer;
+      font-weight: 600; color: var(--muted); cursor: pointer;
       transition: var(--ease);
     }
-    .conf-pg-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--navy); }
-    .conf-pg-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .conf-pg-btn:hover:not(:disabled) { color: var(--accent); }
+    .conf-pg-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
     .conf-pg-btn:disabled { opacity: 0.35; cursor: default; }
-    .conf-pg-info {
-      font-size: 0.78rem; color: var(--gray-500);
-      padding: 0 0.4rem;
+    .conf-pg-info { font-size: 0.78rem; color: var(--muted); padding: 0 0.4rem; }
+
+    /* ── Responsive ────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-panel { flex-direction: row; flex-wrap: wrap; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+      .hero-badge, .hero-badge:last-child { flex: 1 1 140px; border-bottom: none; text-align: center; }
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .gold-bar-inner { grid-template-columns: repeat(2,1fr); }
+      section { padding: 64px 1.5rem; }
+      nav { padding: 0 1.5rem; }
+      .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .gold-bar-inner { grid-template-columns: repeat(2,1fr); gap: 0.6rem; }
     }
   </style>
 </head>
@@ -824,105 +746,105 @@
     <div id="pubs-journal" class="tab-pane active">
       <div class="pub-list reveal">
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2026</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2026.102743" target="_blank" rel="noopener noreferrer">How companies communicate social responsibility, impact, and purpose: Evidence from top S&P 500 companies’ communications</a></div>
           <div class="pub-authors">Xu, S., Kim, K., &amp; Chang, B.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 52(4), 102743</div>
         </div>
         
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2026</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2026.102667" target="_blank" rel="noopener noreferrer">Mapping stakeholder expectations along organizational outcomes: How familiarity and sentiment shape core and peripheral issue priorities</a></div>
           <div class="pub-authors">Xu, S.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 52(1), 102667</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2025</div>
           <div class="pub-title"><a href="https://doi.org/10.1177/00936502241234011" target="_blank" rel="noopener noreferrer">The impact of supervisory communication on newcomers' adjustment, well-being, and relationships with their organization: A longitudinal study</a></div>
           <div class="pub-authors">Yue, C. A., Xu, S., Tao, W., &amp; Huang, L. V.</div>
           <div class="pub-source"><strong>Communication Research</strong></div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2024</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2024.102451" target="_blank" rel="noopener noreferrer">How political ideology affects the communication of organizational relations: A social network approach</a></div>
           <div class="pub-authors">You, L., Zhao, X., &amp; Xu, S.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 50(2), 102451</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2024</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2024.102430" target="_blank" rel="noopener noreferrer">A temporal approach to online discussion during disasters: Applying SIR infectious disease model to predict topic growth and examining effects of temporal distance</a></div>
           <div class="pub-authors">Xu, S., Zhao, X., &amp; Chen, J.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 50(2), 102430</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2024</div>
           <div class="pub-title"><a href="https://doi.org/10.1177/146144482210888" target="_blank" rel="noopener noreferrer">Medium and source convergence in crisis information acquisition: Patterns, antecedents, and outcomes</a></div>
           <div class="pub-authors">Zhao, X., Xu, S., &amp; Austin, L. L.</div>
           <div class="pub-source"><strong>New Media &amp; Society</strong>, 26(5), 2492–2513</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2024</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2023.102421" target="_blank" rel="noopener noreferrer">Connecting issues, CSR, and OPRs: Unpacking identity mediators of the effect of CSR on relationship and the moderating role of intergroup dynamics</a></div>
           <div class="pub-authors">Xu, S.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 50(1), 102421</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2024</div>
           <div class="pub-title"><a href="https://doi.org/10.1080/10410236.2022.2154017" target="_blank" rel="noopener noreferrer">How information repertoire affects vaccine hesitancy: Processes of information verification and cognitive elaboration</a></div>
           <div class="pub-authors">Zhao, X., Ma, Z., Xu, S., &amp; Austin, L. L.</div>
           <div class="pub-source"><strong>Health Communication</strong>, 39(1), 62–72</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2023</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2023.102295" target="_blank" rel="noopener noreferrer">A personal-communicative evaluation approach to CEO advocacy &amp; employee relations</a></div>
           <div class="pub-authors">Cho, M., Xu, S., &amp; Boatwright, B.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 49(2), 102295</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2023</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2022.102274" target="_blank" rel="noopener noreferrer">Issue contention and consumers' reactions to corporate social responsibility: Challenging the dyadic assumptions</a></div>
           <div class="pub-authors">Xu, S., &amp; Cho, M.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 49(1), 102274</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2023</div>
           <div class="pub-title"><a href="https://doi.org/10.1080/00909882.2022.2114294" target="_blank" rel="noopener noreferrer">Crisis factors, emotions, and perceived informational channel significance during emergencies</a></div>
           <div class="pub-authors">Xu, S., &amp; Yue, C.</div>
           <div class="pub-source"><strong>Journal of Applied Communication Research</strong>, 51(2), 204–223</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2022</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2022.102176" target="_blank" rel="noopener noreferrer">Computer mediation vs. dialogic communication: How media affordances affect organization-public relationship building</a></div>
           <div class="pub-authors">Zhou, A., &amp; Xu, S.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 48(2), 102176</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2022</div>
           <div class="pub-title"><a href="https://doi.org/10.1177/08933189221095770" target="_blank" rel="noopener noreferrer">Key players in corporate social responsibility (CSR) institutionalization: An analysis of multinational companies' interorganizational positioning via CSR reports</a></div>
           <div class="pub-authors">Xu, S., &amp; Woo, D.</div>
           <div class="pub-source"><strong>Management Communication Quarterly</strong></div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2022</div>
           <div class="pub-title"><a href="https://ijoc.org/index.php/ijoc/article/view/17832" target="_blank" rel="noopener noreferrer">Motivated responsibility attribution in a pandemic: Roles of political orientation, perceived severity, and construal level</a></div>
           <div class="pub-authors">Zhao, X., Tsang, S. J., &amp; Xu, S.</div>
           <div class="pub-source"><strong>International Journal of Communication</strong>, 16, 2260–2282</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2021</div>
           <div class="pub-title"><a href="https://doi.org/10.1080/1062726X.2022.2046585" target="_blank" rel="noopener noreferrer">Digital public relations through the lens of affordances: A conceptual expansion of the dialogic principles</a></div>
           <div class="pub-authors">Zhou, A., &amp; Xu, S.</div>
@@ -930,21 +852,21 @@
           <div><span class="pub-badge">★ Top Faculty Paper — ICA</span></div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2021</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2021.102110" target="_blank" rel="noopener noreferrer">Engaging through stories: Effects of narratives on individuals' skepticism toward corporate social responsibility efforts</a></div>
           <div class="pub-authors">Xu, S., &amp; Kochigina, A.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 47(5), 102110</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2020</div>
           <div class="pub-title"><a href="https://doi.org/10.1177/1461444820954200" target="_blank" rel="noopener noreferrer">Networked publics in #NoDAPL protests: Interactions among activist publics and influence of locality and proximity on socially mediated networks</a></div>
           <div class="pub-authors">Xu, S., &amp; Luttman, S.</div>
           <div class="pub-source"><strong>New Media &amp; Society</strong></div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2020</div>
           <div class="pub-title"><a href="https://doi.org/10.1080/1062726X.2020.1802731" target="_blank" rel="noopener noreferrer">Issues, identity salience, and individual sense of connection to organizations: An identity-based approach</a></div>
           <div class="pub-authors">Xu, S.</div>
@@ -952,42 +874,42 @@
           <div><span class="pub-badge">★ Robert Heath Top Paper Award — ICA 2019</span></div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2020</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2020.101959" target="_blank" rel="noopener noreferrer">Setting socially mediated engagement parameters: A topic modeling and text analytic approach to examining polarized discourses on Gillette's campaign</a></div>
           <div class="pub-authors">Xu, S., &amp; Ying, X.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 46(5), 101959</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2020</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.chb.2019.08.006" target="_blank" rel="noopener noreferrer">Hashtag homophily in twitter network: Examining a controversial cause-related marketing campaign</a></div>
           <div class="pub-authors">Xu, S., &amp; Zhou, A.</div>
           <div class="pub-source"><strong>Computers in Human Behavior</strong>, 120, 87–96</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2019</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2019.05.003" target="_blank" rel="noopener noreferrer">Prioritizing relationships: The investment model and relationship maintenance strategies in organizational crises</a></div>
           <div class="pub-authors">Xu, S.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 45(3), 101782</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2019</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2019.101831" target="_blank" rel="noopener noreferrer">How publics' active and passive communicative behaviors affect their tornado responses: An integration of STOPS and SMCC</a></div>
           <div class="pub-authors">Liu, B. F., Xu, S., Lim, J. R., &amp; Egnoto, M.</div>
           <div class="pub-source"><strong>Public Relations Review</strong></div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2019</div>
           <div class="pub-title"><a href="https://journalofpreducation.com/wp-content/uploads/2022/12/c4f26-jpre-52-full-issue.pdf#page=112" target="_blank" rel="noopener noreferrer">Empowering the future practitioner: Postmodernism in the undergraduate public relations classroom</a></div>
           <div class="pub-authors">Madden, S., Brown, K., &amp; Xu, S.</div>
           <div class="pub-source"><strong>Journal of Public Relations Education</strong>, 5(2), 105–131</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2018</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2017.09.005" target="_blank" rel="noopener noreferrer">Discourse of renewal: Developing multiple-item measurement and analyzing effects on relationships</a></div>
           <div class="pub-authors">Xu, S.</div>
@@ -995,21 +917,21 @@
           <div><span class="pub-badge">★ 1st Place Top Student Paper — ICA 2017</span></div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2018</div>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.pubrev.2017.10.004" target="_blank" rel="noopener noreferrer">Crisis communication within a community: Bonding, coping, and making sense together</a></div>
           <div class="pub-authors">Xu, S.</div>
           <div class="pub-source"><strong>Public Relations Review</strong>, 44, 84–97</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2018</div>
           <div class="pub-title"><a href="https://doi.org/10.1111/1468-5973.12219" target="_blank" rel="noopener noreferrer">When individual cultural orientation and mediated portrayal of risk intersect: Effects of individualism-collectivism and media framing on risk perception and attribution of responsibility</a></div>
           <div class="pub-authors">Xu, S.</div>
           <div class="pub-source"><strong>Journal of Contingencies and Crisis Management</strong>, 26, 499–509</div>
         </div>
 
-        <div class="pub-card">
+        <div class="pub-card conf-item">
           <div class="pub-year">2017</div>
           <div class="pub-title"><a href="https://doi.org/10.1080/17544750.2016.1210184" target="_blank" rel="noopener noreferrer">Making a "difference" with digital media? The evaluation perspectives, practices, and challenges of Chinese NGOs</a></div>
           <div class="pub-authors">Sommerfeldt, E. J., &amp; Xu, S.</div>
@@ -1017,6 +939,8 @@
         </div>
 
       </div>
+
+      <div class="conf-pagination" id="journal-pagination"></div>
     </div><!-- /pubs-journal -->
 
     <!-- BOOK CHAPTERS -->
@@ -1637,63 +1561,55 @@
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  /* Conference pagination */
-  (function() {
+  /* Pagination (15 per page) for journal articles and conference presentations */
+  function paginate(paneId, pgId) {
     const PER_PAGE = 15;
-    const items = Array.from(document.querySelectorAll('.conf-item'));
+    const items = Array.from(document.querySelectorAll('#' + paneId + ' .conf-item'));
     const total = items.length;
     const pageCount = Math.ceil(total / PER_PAGE);
+    const pg = document.getElementById(pgId);
     let cur = 0;
 
-    function showPage(p) {
+    function showPage(p, scroll) {
       cur = p;
       items.forEach((el, i) => {
         el.classList.toggle('visible', i >= cur * PER_PAGE && i < (cur + 1) * PER_PAGE);
+        el.classList.toggle('first-visible', i === cur * PER_PAGE);
       });
       renderPagination();
+      if (scroll) document.getElementById('publications').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function button(label, page, opts) {
+      const b = document.createElement('button');
+      b.className = 'conf-pg-btn' + (opts && opts.active ? ' active' : '');
+      b.textContent = label;
+      b.disabled = !!(opts && opts.disabled);
+      b.onclick = () => showPage(page, true);
+      return b;
     }
 
     function renderPagination() {
-      const pg = document.getElementById('conf-pagination');
       pg.innerHTML = '';
-
-      const prev = document.createElement('button');
-      prev.className = 'conf-pg-btn';
-      prev.textContent = '← Prev';
-      prev.disabled = cur === 0;
-      prev.onclick = () => showPage(cur - 1);
-      pg.appendChild(prev);
-
-      for (let i = 0; i < pageCount; i++) {
-        const btn = document.createElement('button');
-        btn.className = 'conf-pg-btn' + (i === cur ? ' active' : '');
-        btn.textContent = i + 1;
-        btn.onclick = (function(p){ return function(){ showPage(p); }; })(i);
-        pg.appendChild(btn);
-      }
-
+      if (pageCount <= 1) return;
+      pg.appendChild(button('← Prev', cur - 1, { disabled: cur === 0 }));
+      for (let i = 0; i < pageCount; i++) pg.appendChild(button(i + 1, i, { active: i === cur }));
       const info = document.createElement('span');
       info.className = 'conf-pg-info';
-      const start = cur * PER_PAGE + 1;
-      const end = Math.min((cur + 1) * PER_PAGE, total);
-      info.textContent = start + '–' + end + ' of ' + total;
+      info.textContent = (cur * PER_PAGE + 1) + '–' + Math.min((cur + 1) * PER_PAGE, total) + ' of ' + total;
       pg.appendChild(info);
-
-      const next = document.createElement('button');
-      next.className = 'conf-pg-btn';
-      next.textContent = 'Next →';
-      next.disabled = cur === pageCount - 1;
-      next.onclick = () => showPage(cur + 1);
-      pg.appendChild(next);
+      pg.appendChild(button('Next →', cur + 1, { disabled: cur === pageCount - 1 }));
     }
 
-    showPage(0);
-  })();
+    showPage(0, false);
+  }
+  paginate('pubs-journal', 'journal-pagination');
+  paginate('pubs-conf', 'conf-pagination');
 
   /* Navbar shadow on scroll */
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').style.boxShadow =
-      window.scrollY > 40 ? '0 2px 30px rgba(0,0,0,0.45)' : 'none';
+      window.scrollY > 40 ? '0 2px 18px rgba(30,29,27,0.08)' : 'none';
   });
 </script>
 </body>
